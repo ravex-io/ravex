@@ -1,6 +1,6 @@
 {
   "name": "@ravex/init",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Add Ravex chat to an existing Node.js project",
   "type": "module",
   "bin": {

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-09
+
 ### Added
 - `npx @ravex/init` installs Ravex in an existing app and generates server and client setup files with a local chat demo.
 - `@ravex/init` finds where an Express, Koa, Fastify, Hono (Node), NestJS or `node:http` app starts its HTTP server and shows how to attach Ravex there. `--apply` makes that edit, and `--entry <file>` chooses the file. The new `ravex/authenticate.mjs` rejects every connection until you verify users in it.
