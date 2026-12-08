@@ -6,14 +6,26 @@ Plug-and-play, real-time chat system powered by Socket.IO and TypeScript.
 
 Ravex provides a modular, fully-typed architecture to quickly add production-ready chat functionality to any application. It handles the complexities of real-time messaging, presence tracking, room isolation, and typing indicators, providing a clean promise-based client API and a robust backend engine.
 
+## Add Ravex to an existing app
+
+Run this in your app directory:
+
+```sh
+npx @ravex/init
+node ravex/demo.mjs
+```
+
+The initializer installs Ravex and adds server and client setup files. The demo verifies that a message travels between two users. The initializer also finds where your Express, Koa, Fastify, Hono, NestJS or `node:http` app starts its server and shows the change that connects Ravex there; `npx @ravex/init --apply` makes it for you. See the [initializer guide](./packages/init/README.md) for details and for connecting your login.
+
 ## Packages
 
 This is a monorepo built using `pnpm` workspaces, containing the following packages:
 
 | Package | Description | Version |
 |---|---|---|
-| **[`@ravex/server`](./packages/server/README.md)** | The core chat engine. Binds to your Node.js HTTP server. Handles rate limiting, memory management, and socket routing. | `0.1.0` |
-| **[`@ravex/client`](./packages/client/README.md)** | The frontend SDK. Provides a clean, Promise-based abstraction over `socket.io-client` with full TypeScript inference. | `0.1.0` |
+| **[`@ravex/server`](./packages/server/README.md)** | The core chat engine. Binds to your Node.js HTTP server. Handles rate limiting, memory management, and socket routing. | `0.2.1` |
+| **[`@ravex/client`](./packages/client/README.md)** | The frontend SDK. Provides a clean, Promise-based abstraction over `socket.io-client` with full TypeScript inference. | `0.2.1` |
+| **[`@ravex/init`](./packages/init/README.md)** | Adds Ravex to an existing Node.js app: installs both SDKs, writes setup files and a demo, and connects Ravex to your HTTP server. | `0.2.1` |
 
 ## Features
 

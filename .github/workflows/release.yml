@@ -1,4 +1,4 @@
-# Publishes @ravex/server and @ravex/client to npm and creates a GitHub Release
+# Publishes the public Ravex packages to npm and creates a GitHub Release
 # whenever a version tag is pushed:
 #
 #   git tag v0.2.0 && git push origin v0.2.0

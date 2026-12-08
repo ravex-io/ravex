@@ -14,6 +14,8 @@ pnpm add @ravex/server
 yarn add @ravex/server
 ```
 
+> To add Ravex to an existing Node.js app, run `npx @ravex/init` instead. It installs both SDKs, writes setup files with a working demo, and shows how to connect Ravex to your HTTP server. See the [initializer guide](https://github.com/ravex-io/ravex/tree/main/packages/init#readme).
+
 ## Quick Start
 
 You can attach the `ChatEngine` to any standard Node.js `http` server.
