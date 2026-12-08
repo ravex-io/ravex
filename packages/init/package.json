@@ -1,0 +1,23 @@
+{
+  "name": "@ravex/init",
+  "version": "0.2.1",
+  "description": "Add Ravex chat to an existing Node.js project",
+  "type": "module",
+  "bin": {
+    "ravex-init": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": ["src", "templates"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ravex-io/ravex.git",
+    "directory": "packages/init"
+  },
+  "homepage": "https://github.com/ravex-io/ravex/tree/main/packages/init#readme"
+}

@@ -233,6 +233,8 @@ importers:
         specifier: ^25.9.1
         version: 25.9.1
 
+  packages/init: {}
+
   packages/server:
     dependencies:
       socket.io:

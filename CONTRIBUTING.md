@@ -102,9 +102,9 @@ pnpm format
 
 ## Releasing
 
-Releases are cut from `main` by pushing a version tag. The [Release workflow](.github/workflows/release.yml) builds and tests the repo, publishes `@ravex/server` and `@ravex/client` to npm with provenance, and creates a GitHub Release from the matching `CHANGELOG.md` section.
+Releases are cut from `main` by pushing a version tag. The [Release workflow](.github/workflows/release.yml) builds and tests the repo, publishes `@ravex/server`, `@ravex/client`, and `@ravex/init` to npm, and creates a GitHub Release from the matching `CHANGELOG.md` section.
 
-1. Set the same `version` in `packages/server/package.json` and `packages/client/package.json`.
+1. Set the same `version` in `packages/server/package.json`, `packages/client/package.json`, and `packages/init/package.json`.
 2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and add a fresh `## [Unreleased]` above it.
 3. Commit to `main`, then tag and push:
    ```bash
@@ -112,7 +112,7 @@ Releases are cut from `main` by pushing a version tag. The [Release workflow](.g
    git push origin main vX.Y.Z
    ```
 
-The workflow stops before publishing if the tag doesn't match both package versions, or if `CHANGELOG.md` has no section for that version. A pre-release version such as `v0.3.0-beta.1` is published under the `next` npm tag and marked as a pre-release on GitHub. If a run fails partway, re-run it: packages already on npm are skipped.
+The workflow stops before publishing if the tag doesn't match all public package versions, or if `CHANGELOG.md` has no section for that version. A pre-release version such as `v0.3.0-beta.1` is published under the `next` npm tag and marked as a pre-release on GitHub. If a run fails partway, re-run it: packages already on npm are skipped.
 
 ### One-time setup: npm trusted publishing
 
@@ -121,7 +121,10 @@ The workflow signs in to npm with OIDC instead of a stored token, so each packag
 ```bash
 npm trust github @ravex/server --repo ravex-io/ravex --file release.yml --allow-publish
 npm trust github @ravex/client --repo ravex-io/ravex --file release.yml --allow-publish
+npm trust github @ravex/init --repo ravex-io/ravex --file release.yml --allow-publish
 ```
+
+For the first `@ravex/init` release, a maintainer with write access to the npm scope should pack it with `pnpm --filter @ravex/init pack` and run `npm publish /path/to/ravex-init-X.Y.Z.tgz --access public` from outside this repo. Then configure its trusted publisher for later releases.
 
 Alternatively, on npmjs.com open each package's **Settings → Trusted Publisher → GitHub Actions** and enter organization `ravex-io`, repository `ravex`, workflow `release.yml`.
 

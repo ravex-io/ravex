@@ -1,5 +1,6 @@
 packages:
   - "packages/client"
+  - "packages/init"
   - "packages/server"
   - "packages/types"
   - "packages/tests"
