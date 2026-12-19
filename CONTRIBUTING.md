@@ -36,8 +36,8 @@ Instead of mocking the server or client, the test suite imports both packages or
 ## Development Setup
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [pnpm](https://pnpm.io/) (v8 or higher)
+- [Node.js](https://nodejs.org/) 22.13 or newer, which pnpm 11 needs
+- [pnpm](https://pnpm.io/) 11 (`package.json` sets the exact version)
 
 ### Installation
 Clone the repo and install dependencies across all workspaces:
@@ -68,7 +68,7 @@ This command uses `tsup` to compile ESM/CJS bundles and TypeScript declaration f
    ```bash
    pnpm check
    ```
-   This builds the packages, typechecks all source and tests, rejects lint warnings, checks formatting, and runs the full integration suite.
+   This builds the packages, typechecks all source and tests, rejects lint warnings, checks formatting, and runs the full integration suite. To run only the tests, use `pnpm build && pnpm test`, because the tests run against the built packages.
 
 ---
 
